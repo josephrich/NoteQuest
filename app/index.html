@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Get the Clefwing app</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    // Every App Store link (the website, the web game, its QR code, the teacher email, the reels) comes here as
+    // clefwing.com/app/?ct=<where>, and goes on to the App Store with that tag. App Store Connect → Analytics then shows
+    // downloads and paying customers for each tag, counted by Apple: nothing is tracked on this site.
+    //
+    // When the app is live, fill in these two (App Store Connect: the app's Apple ID, a number, under App Information;
+    // the provider token, `pt`, from any campaign link made under Analytics → Campaigns). Until then this page says
+    // the app is coming soon.
+    const APP_ID = '';
+    const PROVIDER_TOKEN = '';
+    if (APP_ID) {
+      const ct = (new URLSearchParams(location.search).get('ct') || 'site').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+      location.replace(`https://apps.apple.com/app/id${APP_ID}?mt=8&ct=${encodeURIComponent(ct)}${PROVIDER_TOKEN ? `&pt=${encodeURIComponent(PROVIDER_TOKEN)}` : ''}`);
+    }
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #c9b6f7; color: #080808; font: 17px/1.5 ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', sans-serif; padding: 24px; box-sizing: border-box; }
+    main { max-width: 420px; background: #fff; border-radius: 28px; padding: 32px 28px; text-align: center; box-shadow: 0 24px 60px rgba(40, 20, 110, 0.2); }
+    img { width: 84px; height: 84px; border-radius: 20px; }
+    h1 { margin: 16px 0 8px; font-size: 26px; line-height: 1.15; }
+    p { margin: 0 0 20px; color: #555; }
+    a { display: inline-block; background: #ffc542; color: #080808; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 999px; box-shadow: 0 4px 0 #f0921a; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../icon-192.png" alt="">
+    <h1>The Clefwing app is coming soon</h1>
+    <p>It's on its way to the App Store for iPad and iPhone. Until then, the first three units are free to play in your browser.</p>
+    <a href="../play/">Play free in your browser</a>
+  </main>
+</body>
+</html>
