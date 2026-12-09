@@ -11,11 +11,11 @@
     // clefwing.com/app/?ct=<where>, and goes on to the App Store with that tag. App Store Connect → Analytics then shows
     // downloads and paying customers for each tag, counted by Apple: nothing is tracked on this site.
     //
-    // When the app is live, fill in these two (App Store Connect: the app's Apple ID, a number, under App Information;
-    // the provider token, `pt`, from any campaign link made under Analytics → Campaigns). Until then this page says
-    // the app is coming soon.
-    const APP_ID = '';
-    const PROVIDER_TOKEN = '';
+    // APP_ID: the app's Apple ID (App Store Connect › App Information). PROVIDER_TOKEN (`pt`, from any campaign link made
+    // under Analytics › Campaigns) is optional: without it the links work, but the tags aren't counted. The page below is
+    // shown only while the App Store opens (or if scripts are off).
+    const APP_ID = '6815628435';
+    const PROVIDER_TOKEN = '128267291';
     if (APP_ID) {
       const ct = (new URLSearchParams(location.search).get('ct') || 'site').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
       location.replace(`https://apps.apple.com/app/id${APP_ID}?mt=8&ct=${encodeURIComponent(ct)}${PROVIDER_TOKEN ? `&pt=${encodeURIComponent(PROVIDER_TOKEN)}` : ''}`);
@@ -33,9 +33,9 @@
 <body>
   <main>
     <img src="../icon-192.png" alt="">
-    <h1>The Clefwing app is coming soon</h1>
-    <p>It's on its way to the App Store for iPad and iPhone. Until then, the first three units are free to play in your browser.</p>
-    <a href="../play/">Play free in your browser</a>
+    <h1>Clefwing for iPad and iPhone</h1>
+    <p>Opening the App Store…</p>
+    <a href="https://apps.apple.com/app/id6815628435">Open the App Store</a>
   </main>
 </body>
 </html>
